@@ -482,8 +482,8 @@ func (m Member) String() string {
 	s := m.key + keyValueDelimiter + valueEscape(m.value)
 	if m.metadata != "" {
 		s += propertyDelimiter + m.metadata
-	} else if len(m.properties) > 0 {
-		s += propertyDelimiter + m.properties.String()
+	} else if props := m.properties.String(); props != "" {
+		s += propertyDelimiter + props
 	}
 	return s
 }

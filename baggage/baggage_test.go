@@ -836,6 +836,14 @@ func TestBaggageString(t *testing.T) {
 			},
 		},
 		{
+			name: "only non-W3C properties",
+			out:  "bar=2;yellow,foo=1",
+			baggage: baggage.List{
+				"foo": baggage.NewItemWithProperties("1", []baggage.Property{{Key: "B% 💼"}}),
+				"bar": baggage.NewItemWithProperties("2", []baggage.Property{{Key: "yellow"}}),
+			},
+		},
+		{
 			// W3C does not allow percent-encoded keys.
 			// The baggage that has percent-encoded keys should be ignored.
 			name: "utf-8 key and value",
@@ -1346,7 +1354,14 @@ func TestMemberString(t *testing.T) {
 			key:   "k",
 			value: "v",
 			props: []Property{{key: "B% 💼"}},
-			want:  "k=v;",
+			want:  "k=v",
+		},
+		{
+			name:  "non-W3C property next to a W3C property",
+			key:   "k",
+			value: "v",
+			props: []Property{{key: "B% 💼"}, {key: "a"}},
+			want:  "k=v;a",
 		},
 	}
 
